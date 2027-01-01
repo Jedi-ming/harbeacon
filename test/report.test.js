@@ -28,3 +28,20 @@ test('handles invalid rows and half-open intervals',()=>{
   assert.equal(result.skipped,3);
   assert.equal(result.peak,1);
 });
+test('surfaces the longest request and the waiting phase without exposing names',()=>{
+  const a=row(0,40), b=row(12,910), c=row(13,910);
+  b.timings={wait:766,receive:73};
+  const r=analyze({log:{entries:[c,b,a]}});
+  assert.equal(r.longest.id,2);
+  assert.match(summary(r),/#2  GET  200  910 ms.*766 ms waiting.*73 ms receiving/);
+  assert.doesNotMatch(summary(r),/foobar|demo.invalid|secret|pass|private/i);
+  assert.equal(r.rows[0].id,1);
+});
+test('never invents timing for missing phases or a zero-duration row',()=>{
+  const a=row(5,0);
+  delete a.timings;
+  const r=analyze({log:{entries:[a]}});
+  assert.equal(r.longest.id,1);
+  assert.doesNotMatch(summary(r),/NaN|Infinity/);
+  assert.match(summary(r),/0 ms waiting/);
+});

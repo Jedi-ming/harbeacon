@@ -17,9 +17,13 @@ button:hover,select:hover{border-color:var(--teal)}button:disabled{opacity:.35;c
 .primary:hover{background:#98ffe2}
 #alert{border:1px solid #934847;padding:12px;color:#ffafaa;margin-bottom:15px}
 .subtitle,.title,.scale{justify-content:space-between}
-.subtitle{font:13px var(--mono);color:var(--teal);gap:4px}
+.subtitle{flex-wrap:wrap;font:13px var(--mono);color:var(--teal);gap:4px}
 #export{font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;color:#dce5ef;border:0;background:none;padding-right:0}
 #export:hover{color:var(--teal)}
+.highlight{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;color:var(--teal)}
+#longest{font:14px/1.6 var(--mono)}
+#feedback{color:var(--muted);font-size:14px}
+#copy{font-size:13px;padding:7px 10px}
 .panel,.metrics{border-radius:15px;background:#101923;border:1px solid var(--line);overflow:hidden}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 20px}
 section{padding:19px 22px;color:var(--muted);border-right:1px solid var(--line);font-size:14px}

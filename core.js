@@ -37,7 +37,8 @@ function analyze(har){
   });
   events.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   for(const [,delta] of events){active+=delta;peak=Math.max(active,peak);}
-  return {rows,peak,elapsed,errors,skipped:entries.length-rows.length};
+  const longest=rows.reduce((a,b)=>b.time>a.time?b:a);
+  return {rows,longest,peak,elapsed,errors,skipped:entries.length-rows.length};
 }
 const ms=value=>Math.round(value)+' ms';
 function summary(report){
@@ -46,7 +47,7 @@ function summary(report){
   return ['HARBEACON / TIMING REPORT','',rows.length+' HTTP(S) requests in '+ms(elapsed),
     'Peak parallel requests: '+peak,'HTTP 4xx/5xx or unavailable status: '+errors,
     'Skipped entries: '+skipped,'','Longest requests by total duration',
-    ...longest.map(r=>`#${r.id}  ${r.method}  ${r.status||'N/A'}  ${ms(r.time)}  starts at +${ms(r.start)}`),
+    ...longest.map(r=>`#${r.id}  ${r.method}  ${r.status||'N/A'}  ${ms(r.time)}  starts at +${ms(r.start)}  ${ms(r.wait)} waiting  ${ms(r.receive)} receiving`),
     '','IDs follow start order. Rounded milliseconds. No URLs, headers, cookies or payloads.'].join('\n');
 }
 if(typeof module!=='undefined') module.exports={analyze,summary};

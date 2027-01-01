@@ -21,6 +21,9 @@ function load(trace,isSample){
   $('alert').hidden=true;
   $('count').textContent=report.rows.length.toLocaleString();
   $('errors').textContent=report.errors;
+  const r=report.longest;
+  $('longest').textContent='Longest · #'+r.id+' took '+ms(r.time)+' · '+ms(r.wait)+' waiting';
+  $('feedback').textContent='';
   $('peak').textContent=report.peak;
   $('end').textContent=$('elapsed').textContent=ms(report.elapsed);
   $('mid').textContent=ms(report.elapsed/2);
@@ -107,6 +110,21 @@ document.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');re
 $('prev').onclick=()=>{page--;draw();};
 $('next').onclick=()=>{page++;draw();};
 $('sort').onchange=$('filter').onchange=$('reveal').onchange=()=>{page=0;draw();};
+$('inspect').onclick=()=>{
+  $('filter').value='all';
+  $('sort').value='time';
+  page=0;
+  draw();
+  const row=$('rows').querySelector('button');
+  row.click();
+  row.focus();
+};
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText('```text\n'+summary(report)+'\n```');
+    $('feedback').textContent='Timing report copied. Review it before sharing.';
+  }catch{$('feedback').textContent='Clipboard unavailable. Export the text report instead.';}
+};
 $('export').onclick=()=>{
   const url=URL.createObjectURL(new Blob([summary(report)],{type:'text/plain'}));
   const link=document.createElement('a');
