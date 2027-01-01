@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HarBeacon · Local HAR waterfall</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20aria-hidden%3D%22true%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%220%200%2034%2034%22%20fill%3D%22none%22%20stroke%3D%22%2362e9cd%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h12M9%2014h17M14%2021h17M6%2028h13%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap nav"><strong><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#62e9cd" stroke-width="3" stroke-linecap="round"><path d="M3 7h12M9 14h17M14 21h17M6 28h13"/></svg>HarBeacon</strong><span>Local only</span><a href="https://github.com/Jedi-ming/harbeacon">GitHub ↗</a></div></header>
+<main class="wrap">
+<div class="mast"><div><h1>Where did the time go?</h1><p>Drop a HAR anywhere or open a file. Your trace stays in this tab.</p></div>
+<div class="tools"><button id="reset">Load sample</button><button id="open" class="primary">Open HAR ↑</button><input id="file" type="file" accept=".har,.json,application/json" hidden></div></div>
+<p id="alert" role="alert" hidden></p>
+<div class="nav subtitle"><span id="source"></span><button id="export">↓ Export timing report</button></div>
+<div class="metrics"><section>Elapsed time<strong id="elapsed"></strong></section><section>Requests<strong id="count"></strong></section><section>Peak in flight<strong id="peak"></strong></section><section>Errors / unknown<strong id="errors"></strong></section></div>
+<div class="panel">
+<div class="nav title"><h2>Request waterfall</h2><div class="legend"><span>Other</span><span>Waiting</span><span>Receiving</span></div></div>
+<div class="filters"><label>Show<select id="filter"><option value="all">All requests</option><option value="errors">Errors / unknown</option><option value="slow">Over 500 ms</option></select></label>
+<label>Sort by<select id="sort"><option value="start">Start time</option><option value="time">Longest first</option><option value="wait">Longest wait</option></select></label>
+<label class="check"><input type="checkbox" id="reveal"> Show hosts &amp; paths</label></div>
+<div id="axis" class="item"><span>Request</span><span>Status</span><span class="scale"><span>0</span><span id="mid"></span><span id="end"></span></span><span>Total</span></div>
+<div id="rows"></div>
+<div class="nav pager"><span id="range" role="status"></span><button id="prev">← Prev</button><button id="next">Next →</button></div>
+</div>
+<details open><summary>What leaves this page?</summary>
+<p>Only the text file you choose to download. It lists aggregate counts and the ten longest requests by number, method, status and timing. It omits hosts, paths, query strings, headers and bodies. Inspect it before sharing. The original HAR may contain credentials.</p></details>
+<details><summary>Capture a trace &amp; read this chart</summary><p>Open your browser's Network tab, reload the page and export a HAR. Files up to 20 MiB and 25,000 entries are supported. Select a row to see its timing details. Other includes setup and unreported phases. Unknown status includes aborted requests. Elapsed time spans the first start to the last completion.</p></details>
+</main></body></html>
